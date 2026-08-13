@@ -387,11 +387,11 @@ export default function AttendanceCard({ onRefreshAll }: AttendanceCardProps) {
         )}
 
         {/* Identity Section: Client-side device configuration */}
-        <div id="persistent-device-card" className="border border-gray-200 rounded-xl p-4 bg-slate-50">
-          <h3 className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">You need to pair device to continue</h3>
+        <div id="persistent-device-card" className="border border-gray-200 rounded-xl p-3 sm:p-4 bg-slate-50">
+          <h3 className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Device Pairing Session</h3>
           {identifiedEid ? (
-            <div className="flex justify-between items-center bg-white p-3 border border-gray-200 rounded-lg">
-              <div className="flex items-center gap-2">
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 bg-white p-3 border border-gray-200 rounded-lg">
+              <div className="flex items-center gap-2 flex-wrap">
                 <span className="p-1 px-2.5 bg-emerald-100 text-emerald-800 text-xs font-mono font-bold rounded-md">
                   Active
                 </span>
@@ -400,26 +400,26 @@ export default function AttendanceCard({ onRefreshAll }: AttendanceCardProps) {
               <button 
                 id="btn-clear-eid"
                 onClick={handleClearDevice} 
-                className="text-xs font-semibold text-rose-500 hover:underline transition"
+                className="text-xs font-semibold text-rose-500 hover:underline transition self-end sm:self-auto"
               >
                 Clear Pairing
               </button>
             </div>
           ) : (
-            <form onSubmit={handleIdentifyDevice} className="flex gap-2">
+            <form onSubmit={handleIdentifyDevice} className="flex flex-col sm:flex-row gap-2">
               <input 
                 id="input-device-eid"
                 type="text" 
                 value={inputId} 
                 onChange={(e) => setInputId(e.target.value)}
                 placeholder="Insert your Employee EID..."
-                className="flex-1 px-3 py-2 bg-white border border-gray-200 rounded-lg text-sm focus:outline-emerald-500"
+                className="flex-1 min-w-0 px-3 py-2 bg-white border border-gray-200 rounded-lg text-sm focus:outline-emerald-500"
                 required
               />
               <button 
                 id="btn-pair-eid"
                 type="submit" 
-                className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-lg transition"
+                className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-lg transition shrink-0"
               >
                 Pair Device
               </button>

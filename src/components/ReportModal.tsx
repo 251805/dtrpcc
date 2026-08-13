@@ -390,7 +390,7 @@ export default function ReportModal({ onClose }: ReportModalProps) {
         </div>
 
         {/* Filters Panel - Hidden on Print */}
-        <div className="bg-slate-50 border-b border-gray-200 p-4 grid grid-cols-1 md:grid-cols-3 gap-4 print:hidden">
+        <div className="bg-slate-50 border-b border-gray-200 p-3 sm:p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 print:hidden">
           {/* Employee search */}
           <div className="relative">
             <label className="block text-xs font-semibold text-gray-500 mb-1 uppercase tracking-wider">Search Personnel</label>
@@ -400,7 +400,7 @@ export default function ReportModal({ onClose }: ReportModalProps) {
                 type="text" 
                 value={searchEid} 
                 onChange={(e) => setSearchEid(e.target.value)}
-                placeholder="Type name to search data "
+                placeholder="Type name to search data..."
                 className="w-full pl-9 pr-4 py-2 bg-white border border-gray-200 rounded-lg text-sm focus:outline-indigo-500"
               />
             </div>
@@ -424,8 +424,8 @@ export default function ReportModal({ onClose }: ReportModalProps) {
           </div>
 
           {/* Actions & Year */}
-          <div className="flex items-end gap-3">
-            <div className="flex-1">
+          <div className="flex flex-wrap sm:flex-nowrap items-end gap-2 col-span-1 sm:col-span-2 lg:col-span-1">
+            <div className="flex-1 min-w-[100px]">
               <label className="block text-xs font-semibold text-gray-500 mb-1 uppercase tracking-wider">Target Year</label>
               <select 
                 value={selectedYear} 
@@ -438,17 +438,17 @@ export default function ReportModal({ onClose }: ReportModalProps) {
             </div>
             <button 
               onClick={handleDownloadCSV}
-              className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-lg flex items-center gap-2 h-[38px] transition shadow-xs"
+              className="px-3 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold rounded-lg flex items-center justify-center gap-1.5 h-[38px] transition shadow-xs flex-1 sm:flex-none whitespace-nowrap"
             >
               <FileSpreadsheet size={16} />
-              Download in Excel
+              Excel
             </button>
             <button 
               onClick={handlePrint}
-              className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold rounded-lg flex items-center gap-2 h-[38px] transition shadow-xs"
+              className="px-3 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold rounded-lg flex items-center justify-center gap-1.5 h-[38px] transition shadow-xs flex-1 sm:flex-none whitespace-nowrap"
             >
               <Printer size={16} />
-              Print Report
+              Print
             </button>
           </div>
         </div>
@@ -474,22 +474,22 @@ export default function ReportModal({ onClose }: ReportModalProps) {
         </div>
 
         {/* Summary bento grids - Hidden on Print */}
-        <div className="p-6 grid grid-cols-2 md:grid-cols-4 gap-4 print:hidden">
-          <div className="bg-emerald-50 border border-emerald-100 p-4 rounded-xl flex flex-col justify-between">
+        <div className="p-3 sm:p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 print:hidden">
+          <div className="bg-emerald-50 border border-emerald-100 p-3 sm:p-4 rounded-xl flex flex-col justify-between">
             <span className="text-xs text-emerald-700 font-bold uppercase tracking-wider">Worked sessions</span>
-            <span className="text-2xl font-mono font-bold text-emerald-900 mt-2">{totalWorkedSessions} Shifts</span>
+            <span className="text-xl sm:text-2xl font-mono font-bold text-emerald-900 mt-2">{totalWorkedSessions} Shifts</span>
           </div>
-          <div className="bg-rose-50 border border-rose-100 p-4 rounded-xl flex flex-col justify-between">
+          <div className="bg-rose-50 border border-rose-100 p-3 sm:p-4 rounded-xl flex flex-col justify-between">
             <span className="text-xs text-rose-700 font-bold uppercase tracking-wider">Tardiness index</span>
-            <span className="text-2xl font-mono font-bold text-rose-950 mt-2">{totalTardinessMins} mins</span>
+            <span className="text-xl sm:text-2xl font-mono font-bold text-rose-950 mt-2">{totalTardinessMins} mins</span>
           </div>
-          <div className="bg-amber-50 border border-amber-100 p-4 rounded-xl flex flex-col justify-between">
+          <div className="bg-amber-50 border border-amber-100 p-3 sm:p-4 rounded-xl flex flex-col justify-between">
             <span className="text-xs text-amber-700 font-bold uppercase tracking-wider">Undertime shorts</span>
-            <span className="text-2xl font-mono font-bold text-amber-950 mt-2">{totalUndertimeMins} mins</span>
+            <span className="text-xl sm:text-2xl font-mono font-bold text-amber-950 mt-2">{totalUndertimeMins} mins</span>
           </div>
-          <div className="bg-indigo-50 border border-indigo-100 p-4 rounded-xl flex flex-col justify-between">
+          <div className="bg-indigo-50 border border-indigo-100 p-3 sm:p-4 rounded-xl flex flex-col justify-between">
             <span className="text-xs text-indigo-700 font-bold uppercase tracking-wider">Total net payroll</span>
-            <span className="text-2xl font-mono font-bold text-indigo-950 mt-2">₱{totalPayoutSums.toLocaleString([], { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+            <span className="text-xl sm:text-2xl font-mono font-bold text-indigo-950 mt-2">₱{totalPayoutSums.toLocaleString([], { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
           </div>
         </div>
 

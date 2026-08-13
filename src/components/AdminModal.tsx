@@ -499,15 +499,15 @@ export default function AdminModal({ onClose, onRefreshEmployeesList }: AdminMod
   }
 
   return (
-    <div id="admin-roster-modal" className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 font-sans text-neutral-900">
-      <div className="bg-white rounded-2xl w-full max-w-6xl shadow-2xl flex flex-col max-h-[90vh]">
+    <div id="admin-roster-modal" className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-2 sm:p-4 md:p-6 font-sans text-neutral-900">
+      <div className="bg-white rounded-2xl w-full max-w-6xl shadow-2xl flex flex-col max-h-[92vh] overflow-hidden">
         {/* Modal Header */}
-        <div className="flex justify-between items-center p-6 border-b border-gray-100 bg-neutral-900 text-white rounded-t-2xl">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center p-4 sm:p-6 gap-3 border-b border-gray-100 bg-neutral-900 text-white rounded-t-2xl">
           <div className="flex items-center gap-3">
-            <KeyRound className="text-amber-400" />
+            <KeyRound className="text-amber-400 shrink-0" size={24} />
             <div>
-              <h2 className="text-xl font-bold tracking-tight">Administrative Control Dashboard</h2>
-              <div className="flex items-center gap-2 mt-0.5">
+              <h2 className="text-lg sm:text-xl font-bold tracking-tight">Administrative Control Dashboard</h2>
+              <div className="flex items-center gap-2 mt-0.5 flex-wrap">
                 <span className="text-xs bg-indigo-500/20 text-indigo-300 px-2 py-0.5 rounded font-mono font-bold tracking-wider">
                   ROLE: {role}
                 </span>
@@ -515,42 +515,42 @@ export default function AdminModal({ onClose, onRefreshEmployeesList }: AdminMod
               </div>
             </div>
           </div>
-          <div className="flex items-center gap-2">
-            <button onClick={handleLogout} className="flex items-center gap-1.5 px-3 py-1.5 bg-red-500/10 hover:bg-red-500/20 text-red-400 hover:text-red-300 rounded-lg transition text-sm font-semibold">
+          <div className="flex items-center gap-2 self-end sm:self-auto">
+            <button onClick={handleLogout} className="flex items-center gap-1.5 px-3 py-1.5 bg-red-500/10 hover:bg-red-500/20 text-red-400 hover:text-red-300 rounded-lg transition text-xs sm:text-sm font-semibold">
               <LogOut size={16} />
               Logout
             </button>
-            <button onClick={onClose} className="px-3 py-1.5 hover:bg-neutral-800 text-neutral-400 hover:text-white rounded-lg transition font-medium">
+            <button onClick={onClose} className="px-3 py-1.5 hover:bg-neutral-800 text-neutral-400 hover:text-white rounded-lg transition text-xs sm:text-sm font-medium">
               Close
             </button>
           </div>
         </div>
 
         {/* Dashboard Menu bar */}
-        <div className="flex border-b border-gray-200 bg-slate-50 px-6 justify-between items-center">
-          <div className="flex gap-4">
+        <div className="flex flex-col md:flex-row border-b border-gray-200 bg-slate-50 px-4 sm:px-6 justify-between items-stretch md:items-center gap-2 overflow-x-auto">
+          <div className="flex gap-2 sm:gap-4 overflow-x-auto whitespace-nowrap min-w-0 py-1">
             <button 
               onClick={() => setActiveTab('roster')}
-              className={`py-4 border-b-2 font-semibold text-sm transition-all ${activeTab === 'roster' ? 'border-indigo-600 text-indigo-600' : 'border-transparent text-gray-500 hover:text-gray-700'}`}
+              className={`py-3 sm:py-4 border-b-2 font-semibold text-xs sm:text-sm transition-all shrink-0 ${activeTab === 'roster' ? 'border-indigo-600 text-indigo-600' : 'border-transparent text-gray-500 hover:text-gray-700'}`}
             >
               Employees Roster Spreadsheet
             </button>
             <button 
               onClick={() => setActiveTab('logs')}
-              className={`py-4 border-b-2 font-semibold text-sm transition-all ${activeTab === 'logs' ? 'border-indigo-600 text-indigo-600' : 'border-transparent text-gray-500 hover:text-gray-700'}`}
+              className={`py-3 sm:py-4 border-b-2 font-semibold text-xs sm:text-sm transition-all shrink-0 ${activeTab === 'logs' ? 'border-indigo-600 text-indigo-600' : 'border-transparent text-gray-500 hover:text-gray-700'}`}
             >
               Time Audit Logs
             </button>
             <button 
               onClick={() => setActiveTab('sessions')}
-              className={`py-4 border-b-2 font-semibold text-sm transition-all ${activeTab === 'sessions' ? 'border-indigo-600 text-indigo-600' : 'border-transparent text-gray-500 hover:text-gray-700'}`}
+              className={`py-3 sm:py-4 border-b-2 font-semibold text-xs sm:text-sm transition-all shrink-0 ${activeTab === 'sessions' ? 'border-indigo-600 text-indigo-600' : 'border-transparent text-gray-500 hover:text-gray-700'}`}
             >
               Active Shift Sessions
             </button>
           </div>
 
           {role === 'ROOT' && (
-            <div className="flex gap-2">
+            <div className="flex gap-2 pb-2 md:pb-0 shrink-0">
               <button 
                 onClick={handleForceSync}
                 className="flex items-center gap-1.5 px-3 py-1.5 outline outline-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-gray-600 rounded-lg transition"
@@ -570,16 +570,16 @@ export default function AdminModal({ onClose, onRefreshEmployeesList }: AdminMod
         </div>
 
         {/* Interactive Workspace Area */}
-        <div className="flex-1 overflow-y-auto p-6 space-y-6">
+        <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-6">
           {activeTab === 'roster' && (
             <div className="space-y-6">
               {/* Form to Create New Personnel */}
-              <div className="bg-slate-50 border border-slate-200 p-4 rounded-xl space-y-3">
+              <div className="bg-slate-50 border border-slate-200 p-3 sm:p-4 rounded-xl space-y-3">
                 <h3 className="text-sm font-bold text-gray-800 flex items-center gap-2">
                   <Plus size={16} className="text-emerald-500" />
                   Add New Active Personnel Records
                 </h3>
-                <form onSubmit={handleAddEmployee} className="grid grid-cols-1 sm:grid-cols-5 gap-4 items-end">
+                <form onSubmit={handleAddEmployee} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4 items-end">
                   <div>
                     <label className="block text-xs font-semibold text-gray-700 mb-1 uppercase">Employee ID (EID)</label>
                     <input 
