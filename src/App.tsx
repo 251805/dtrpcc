@@ -67,7 +67,7 @@ export default function App() {
   }
 
   return (
-    <div id="app-viewport-root" className="min-h-screen bg-slate-50 flex flex-col justify-between font-sans text-neutral-900 pb-12">
+    <div id="app-viewport-root" className="min-h-screen bg-slate-50 flex flex-col justify-between font-sans text-neutral-900 pb-8 sm:pb-12">
       <div className="w-full flex-col flex items-center">
         {/* Navigation Bar Header */}
         <TopNav 
@@ -76,22 +76,22 @@ export default function App() {
         />
 
         {/* Content workspace */}
-        <main className="w-full max-w-7xl px-4 sm:px-6 py-10 flex flex-col lg:flex-row gap-8 items-start justify-center">
+        <main className="w-full max-w-6xl px-3 sm:px-6 py-5 sm:py-8 lg:py-10 flex flex-col lg:flex-row gap-5 sm:gap-6 lg:gap-8 items-center lg:items-start justify-center">
           {/* Main User Card column */}
-          <div className="w-full flex justify-center">
+          <div className="w-full max-w-2xl lg:flex-1 min-w-0 flex justify-center">
             <AttendanceCard onRefreshAll={handleRefreshAll} />
           </div>
 
           {/* Side panel displaying active personnel right now */}
-          <div className="w-full lg:max-w-md bg-white p-6 rounded-2xl border border-gray-100 shadow-md space-y-6">
-            <div className="flex justify-between items-center pb-2 border-b border-gray-100">
-              <h3 className="font-bold text-sm text-gray-800 uppercase tracking-wider flex items-center gap-2">
-                <Users className="text-emerald-500" size={18} />
-                Active Duty Crew ({activeDutyCrew.length})
+          <div className="w-full max-w-2xl lg:w-[360px] xl:w-[400px] lg:shrink-0 bg-white p-4 sm:p-6 rounded-2xl border border-gray-100 shadow-md space-y-5 sm:space-y-6">
+            <div className="flex justify-between items-center gap-2 pb-2 border-b border-gray-100">
+              <h3 className="font-bold text-xs sm:text-sm text-gray-800 uppercase tracking-wider flex items-center gap-2 min-w-0 truncate">
+                <Users className="text-emerald-500 shrink-0" size={18} />
+                <span className="truncate">Active Duty Crew ({activeDutyCrew.length})</span>
               </h3>
               <button 
                 onClick={handleRefreshAll}
-                className="p-1.5 hover:bg-slate-50 text-gray-500 rounded-lg transition"
+                className="p-2 hover:bg-slate-50 text-gray-500 rounded-lg transition shrink-0"
                 title="Refresh logs"
               >
                 <RefreshCw size={14} className={loadingActiveList ? "animate-spin" : ""} />
@@ -104,16 +104,16 @@ export default function App() {
                 <span className="text-xs">Locating deployed personnel...</span>
               </div>
             ) : (
-              <div className="space-y-3 max-h-[280px] overflow-y-auto pr-1">
+              <div className="space-y-3 max-h-[300px] lg:max-h-[360px] overflow-y-auto pr-1">
                 {activeDutyCrew.map((crew, k) => (
-                  <div key={k} className="flex justify-between items-center p-3 bg-slate-50 border border-gray-200 rounded-xl hover:shadow-xs transition">
-                    <div className="space-y-0.5">
-                      <p className="font-bold text-sm text-neutral-900">{crew.name}</p>
-                      <p className="font-mono text-xs text-indigo-600 font-bold">EID: {crew.eid}</p>
+                  <div key={k} className="flex justify-between items-center gap-3 p-3 bg-slate-50 border border-gray-200 rounded-xl hover:shadow-xs transition min-w-0">
+                    <div className="space-y-0.5 min-w-0 flex-1">
+                      <p className="font-bold text-sm text-neutral-900 truncate">{crew.name}</p>
+                      <p className="font-mono text-xs text-indigo-600 font-bold truncate">EID: {crew.eid}</p>
                     </div>
-                    <div className="text-right">
-                      <span className="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse mr-2"></span>
-                      <span className="text-[10px] font-bold text-gray-400 font-mono">
+                    <div className="text-right shrink-0 flex items-center gap-1.5 whitespace-nowrap">
+                      <span className="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
+                      <span className="text-[10px] sm:text-[11px] font-bold text-gray-500 font-mono tabular-nums">
                         IN: {crew.login_at instanceof Date ? crew.login_at.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : new Date(crew.login_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                       </span>
                     </div>
@@ -128,10 +128,10 @@ export default function App() {
               </div>
             )}
 
-            <div className="p-4 bg-indigo-50/50 border border-indigo-100 rounded-xl space-y-2">
+            <div className="p-3.5 sm:p-4 bg-indigo-50/50 border border-indigo-100 rounded-xl space-y-1.5">
               <span className="text-[10px] font-bold text-indigo-700 tracking-wider uppercase font-mono">Pairing Instructions</span>
               <p className="text-xs text-gray-600 leading-relaxed">
-                Pair your smartphone with your Employee ID, then using you camera scan QR code to record logins.
+                Pair your smartphone with your Employee ID, then use your camera to scan the QR code to record logins.
               </p>
             </div>
           </div>

@@ -353,25 +353,25 @@ export default function AttendanceCard({ onRefreshAll }: AttendanceCardProps) {
   return (
     <div id="attendance-card-root" className="w-full max-w-2xl bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden font-sans">
       {/* Dynamic Header */}
-      <div className="bg-gradient-to-r from-emerald-600 to-indigo-700 text-white p-6 relative flex flex-col items-center justify-center text-center">
-        <div className="text-sm font-semibold uppercase tracking-widest text-emerald-100 font-mono">
+      <div className="bg-gradient-to-r from-emerald-600 to-indigo-700 text-white p-5 sm:p-6 relative flex flex-col items-center justify-center text-center">
+        <div className="text-xs sm:text-sm font-semibold uppercase tracking-widest text-emerald-100 font-mono text-balance">
           {time.toLocaleDateString([], { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
         </div>
-        <div id="giant-live-clock" className="text-4xl sm:text-5xl font-extrabold font-mono mt-2 tracking-tight">
+        <div id="giant-live-clock" className="text-[clamp(1.85rem,8vw,3rem)] font-extrabold font-mono tabular-nums mt-2 tracking-tight whitespace-nowrap">
           {time.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}
         </div>
-        <p className="text-[10px] text-emerald-100 bg-emerald-500/20 px-3 py-1 mt-3 rounded-full font-mono flex items-center gap-1">
-          <UserCheck size={12} />
-          Manila Standard Time Target (GMT+8)
+        <p className="text-[10px] text-emerald-100 bg-emerald-500/20 px-3 py-1 mt-3 rounded-full font-mono flex items-center gap-1 whitespace-nowrap">
+          <UserCheck size={12} className="shrink-0" />
+          <span>Manila Standard Time (GMT+8)</span>
         </p>
       </div>
 
-      <div className="p-6 space-y-6">
+      <div className="p-4 sm:p-6 space-y-5 sm:space-y-6">
         {/* Status Toast Notification Panel within Card */}
         {statusMsg && (
           <div 
             id="status-bar"
-            className={`p-4 rounded-xl flex items-start gap-3 text-sm font-medium transition-all animate-bounce ${
+            className={`p-3.5 sm:p-4 rounded-xl flex items-start gap-3 text-xs sm:text-sm font-medium transition-all ${
               statusMsg.type === 'success' ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' :
               statusMsg.type === 'error' ? 'bg-rose-50 text-rose-800 border border-rose-200' :
               'bg-blue-50 text-blue-800 border border-blue-200'
@@ -382,7 +382,7 @@ export default function AttendanceCard({ onRefreshAll }: AttendanceCardProps) {
             ) : (
               <AlertCircle size={20} className="text-rose-600 flex-shrink-0 mt-0.5" />
             )}
-            <p className="flex-1">{statusMsg.text}</p>
+            <p className="flex-1 min-w-0 break-words">{statusMsg.text}</p>
           </div>
         )}
 
@@ -391,16 +391,16 @@ export default function AttendanceCard({ onRefreshAll }: AttendanceCardProps) {
           <h3 className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Device Pairing Session</h3>
           {identifiedEid ? (
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 bg-white p-3 border border-gray-200 rounded-lg">
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="p-1 px-2.5 bg-emerald-100 text-emerald-800 text-xs font-mono font-bold rounded-md">
+              <div className="flex items-center gap-2 flex-wrap min-w-0">
+                <span className="p-1 px-2.5 bg-emerald-100 text-emerald-800 text-xs font-mono font-bold rounded-md shrink-0 whitespace-nowrap">
                   Active
                 </span>
-                <p className="text-sm font-bold text-gray-800">Assigned EID: <span className="font-mono text-indigo-600 font-extrabold">{identifiedEid}</span></p>
+                <p className="text-sm font-bold text-gray-800 break-all">Assigned EID: <span className="font-mono text-indigo-600 font-extrabold">{identifiedEid}</span></p>
               </div>
               <button 
                 id="btn-clear-eid"
                 onClick={handleClearDevice} 
-                className="text-xs font-semibold text-rose-500 hover:underline transition self-end sm:self-auto"
+                className="text-xs font-semibold text-rose-500 hover:underline transition self-end sm:self-auto whitespace-nowrap shrink-0 py-1"
               >
                 Clear Pairing
               </button>
@@ -413,13 +413,13 @@ export default function AttendanceCard({ onRefreshAll }: AttendanceCardProps) {
                 value={inputId} 
                 onChange={(e) => setInputId(e.target.value)}
                 placeholder="Insert your Employee EID..."
-                className="flex-1 min-w-0 px-3 py-2 bg-white border border-gray-200 rounded-lg text-sm focus:outline-emerald-500"
+                className="flex-1 min-w-0 min-h-[42px] px-3 py-2 bg-white border border-gray-200 rounded-lg text-sm focus:outline-emerald-500"
                 required
               />
               <button 
                 id="btn-pair-eid"
                 type="submit" 
-                className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-lg transition shrink-0"
+                className="px-4 py-2 min-h-[42px] bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-lg transition shrink-0 whitespace-nowrap"
               >
                 Pair Device
               </button>
@@ -428,16 +428,16 @@ export default function AttendanceCard({ onRefreshAll }: AttendanceCardProps) {
         </div>
 
         {/* Big scan button card */}
-        <div className="text-center space-y-3">
+        <div className="text-center space-y-2.5">
           <button 
             id="btn-trigger-camera"
             onClick={() => setShowScanner(true)}
-            className="w-full py-6 bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 text-white font-bold rounded-2xl flex flex-col items-center justify-center gap-2 shadow-lg transition duration-200 uppercase tracking-wider text-sm cursor-pointer"
+            className="w-full py-5 sm:py-6 px-4 bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 text-white font-bold rounded-2xl flex flex-col items-center justify-center gap-2 shadow-lg transition duration-200 uppercase tracking-wider text-xs sm:text-sm cursor-pointer"
           >
-            <Camera size={36} className="animate-pulse" />
-            Use your camera to scan QR
+            <Camera size={32} className="sm:w-9 sm:h-9 animate-pulse" />
+            <span>Use your camera to scan QR</span>
           </button>
-          <p className="text-xs text-gray-400">Compatible with Android and IOS device </p>
+          <p className="text-xs text-gray-400">Compatible with Android and iOS devices</p>
         </div>
 
         {/* Manual Keyboard Entry Accordion fallback */}
@@ -485,7 +485,7 @@ export default function AttendanceCard({ onRefreshAll }: AttendanceCardProps) {
                   onClick={() => {
                     executePunch(manualEid, false, 'LOGIN');
                   }}
-                  className="py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-lg transition"
+                  className="min-h-[44px] py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-lg transition"
                 >
                   IN
                 </button>
@@ -494,7 +494,7 @@ export default function AttendanceCard({ onRefreshAll }: AttendanceCardProps) {
                   onClick={() => {
                     executePunch(manualEid, false, 'LOGOUT');
                   }}
-                  className="py-2.5 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold rounded-lg transition"
+                  className="min-h-[44px] py-2.5 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold rounded-lg transition"
                 >
                   OUT
                 </button>

@@ -158,41 +158,41 @@ export default function QRScanner({ onScanSuccess, onClose }: QRScannerProps) {
   };
 
   return (
-    <div id="scanner-modal" className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 font-sans text-neutral-900">
-      <div id="scanner-panel" className="relative bg-white rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl flex flex-col">
+    <div id="scanner-modal" className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-3 sm:p-4 font-sans text-neutral-900">
+      <div id="scanner-panel" className="relative bg-white rounded-2xl w-full max-w-lg max-h-[92vh] overflow-hidden shadow-2xl flex flex-col">
         {/* Modal Header */}
-        <div id="scanner-header" className="flex justify-between items-center p-4 border-b border-gray-100 bg-neutral-900 text-white">
-          <div className="flex items-center gap-2">
-            <Camera className="text-emerald-400" />
-            <h3 className="font-semibold text-lg">PCC DTR Scanner</h3>
+        <div id="scanner-header" className="shrink-0 flex justify-between items-center gap-3 p-3.5 sm:p-4 border-b border-gray-100 bg-neutral-900 text-white">
+          <div className="flex items-center gap-2 min-w-0">
+            <Camera className="text-emerald-400 shrink-0" size={20} />
+            <h3 className="font-semibold text-base sm:text-lg truncate">PCC DTR Scanner</h3>
           </div>
-          <button id="close-scanner" onClick={onClose} className="text-gray-400 hover:text-white transition cursor-pointer p-1 rounded-md hover:bg-neutral-800">
-            <X size={24} />
+          <button id="close-scanner" onClick={onClose} className="text-gray-400 hover:text-white transition cursor-pointer p-1.5 rounded-md hover:bg-neutral-800 shrink-0" aria-label="Close scanner">
+            <X size={22} />
           </button>
         </div>
 
         {/* Scan Mode Tabs Selector */}
-        <div id="scan-mode-tabs" className="flex border-b border-gray-100">
+        <div id="scan-mode-tabs" className="shrink-0 flex border-b border-gray-100">
           <button 
             id="tab-camera"
             onClick={() => setUseUpload(false)}
-            className={`flex-1 py-3 text-center text-sm font-semibold border-b-2 flex justify-center items-center gap-2 transition ${!useUpload ? 'border-emerald-500 text-emerald-600 bg-emerald-50/20' : 'border-transparent text-gray-400 hover:text-gray-600'}`}
+            className={`flex-1 py-3 px-2 text-center text-xs sm:text-sm font-semibold border-b-2 flex justify-center items-center gap-1.5 transition whitespace-nowrap ${!useUpload ? 'border-emerald-500 text-emerald-600 bg-emerald-50/20' : 'border-transparent text-gray-400 hover:text-gray-600'}`}
           >
-            <Camera size={16} />
-            Live Camera Feed
+            <Camera size={15} className="shrink-0" />
+            <span>Live Camera</span>
           </button>
           <button 
             id="tab-upload"
             onClick={() => setUseUpload(true)}
-            className={`flex-1 py-3 text-center text-sm font-semibold border-b-2 flex justify-center items-center gap-2 transition ${useUpload ? 'border-emerald-500 text-emerald-600 bg-emerald-50/20' : 'border-transparent text-gray-400 hover:text-gray-600'}`}
+            className={`flex-1 py-3 px-2 text-center text-xs sm:text-sm font-semibold border-b-2 flex justify-center items-center gap-1.5 transition whitespace-nowrap ${useUpload ? 'border-emerald-500 text-emerald-600 bg-emerald-50/20' : 'border-transparent text-gray-400 hover:text-gray-600'}`}
           >
-            <Image size={16} />
-            Snapshot Upload
+            <Image size={15} className="shrink-0" />
+            <span>Snapshot Upload</span>
           </button>
         </div>
 
         {/* Main Interface Port */}
-        <div id="scanner-viewport-body" className="p-6 flex flex-col items-center justify-center min-h-[350px] bg-slate-50">
+        <div id="scanner-viewport-body" className="flex-1 overflow-y-auto p-4 sm:p-6 flex flex-col items-center justify-center min-h-[260px] sm:min-h-[340px] bg-slate-50">
           {!useUpload ? (
             <div className="w-full space-y-4">
               {/* Camera hardware drop-down selection when multiple choices are present */}
@@ -215,7 +215,7 @@ export default function QRScanner({ onScanSuccess, onClose }: QRScannerProps) {
               )}
 
               {/* Viewfinder Target Container */}
-              <div className="relative overflow-hidden rounded-xl border-4 border-white shadow-md bg-neutral-900 aspect-square max-w-[280px] mx-auto w-full">
+              <div className="relative overflow-hidden rounded-xl border-4 border-white shadow-md bg-neutral-900 aspect-square max-w-[240px] sm:max-w-[280px] mx-auto w-full">
                 <div id="qr-reader-surface" className="w-full h-full object-cover"></div>
                 {isScanning && (
                   <div className="absolute inset-0 border-2 border-emerald-400 rounded-lg pointer-events-none animate-pulse">
@@ -264,8 +264,8 @@ export default function QRScanner({ onScanSuccess, onClose }: QRScannerProps) {
         </div>
 
         {/* Footer info chirp indicator */}
-        <div className="bg-slate-50 px-6 py-3 border-t border-gray-100 flex items-center gap-2 text-[11px] font-semibold text-gray-500">
-          <Music size={14} className="text-emerald-500 animate-spin" style={{ animationDuration: '3s' }} />
+        <div className="shrink-0 bg-slate-50 px-4 sm:px-6 py-3 border-t border-gray-100 flex items-center gap-2 text-[11px] font-semibold text-gray-500">
+          <Music size={14} className="text-emerald-500 shrink-0 animate-spin" style={{ animationDuration: '3s' }} />
           <span>Equipped with real-time synthesized buzzer chime audio feedback.</span>
         </div>
       </div>
