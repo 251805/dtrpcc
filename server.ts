@@ -95,6 +95,13 @@ async function startServer() {
       },
       appType: "spa",
     });
+    if (disableHmr) {
+      app.get("/@vite-plugin-pwa/pwa-entry-point-loaded", (_req, res) => {
+        res.type("application/javascript").send(
+          "export default function registerDevSW() {}\n"
+        );
+      });
+    }
     app.use(vite.middlewares);
   } else {
     const distPath = path.join(process.cwd(), 'dist');

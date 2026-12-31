@@ -4,6 +4,7 @@ import TopNav from './components/TopNav';
 import AttendanceCard from './components/AttendanceCard';
 import AdminModal from './components/AdminModal';
 import ReportModal from './components/ReportModal';
+import OfflineIndicator from './components/OfflineIndicator';
 import { getEmployees, getAttendanceSessions, seedEmployeesIfEmpty, testConnection } from './lib/firebase';
 import { Employee } from './types';
 import { Shield, Sparkles, User, Users, RefreshCw, AlertCircle } from 'lucide-react';
@@ -152,6 +153,9 @@ export default function App() {
           onClose={() => setIsReportOpen(false)} 
         />
       )}
+
+      {/* Offline status toast */}
+      <OfflineIndicator />
     </div>
   );
 }
